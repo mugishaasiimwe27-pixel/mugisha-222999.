@@ -1,16 +1,11 @@
 #include <iostream>
 #include <string>
-
+#include <vector>
 using namespace std;
 
 int main() {
     // Declare variables
-    string firstName;
-    string lastName;
-    string fullName;
-    string favouriteMeal;
-    string favouriteMovie;
-    string reasonForClass;
+    string firstName, lastName, fullName, favouriteMeal, favouriteMovie, reasonForClass;
 
     // Get user input
     cout << "Enter your first name: ";
@@ -19,7 +14,7 @@ int main() {
     cout << "Enter your last name: ";
     getline(cin, lastName);
 
-    fullName = firstName + " " + lastName; // Combine first and last names
+    fullName = firstName + " " + lastName;
 
     cout << "Enter your favourite meal: ";
     getline(cin, favouriteMeal);
@@ -30,15 +25,35 @@ int main() {
     cout << "Why are you in this class? ";
     getline(cin, reasonForClass);
 
-    // Display user details
-    cout << "\n"<<fullName <<" Profile" << endl;
-    cout << "\n=========================" << endl;
-    cout << "First Name: " << firstName << endl;
-    cout << "Last Name: " << lastName << endl;
-    cout << "Full Name: " << fullName << endl;
-    cout << "Favourite Meal: " << favouriteMeal << endl;
-    cout << "Favourite Movie: " << favouriteMovie << endl;
-    cout << "Reason for being in this class: " << reasonForClass << endl;
+    // Prepare profile lines
+    vector<string> lines = {
+        fullName + " Profile",
+        "=========================",
+        "First Name: " + firstName,
+        "Last Name: " + lastName,
+        "Full Name: " + fullName,
+        "Favourite Meal: " + favouriteMeal,
+        "Favourite Movie: " + favouriteMovie,
+        "Reason for being in this class: " + reasonForClass
+    };
+
+    // Find longest line length
+    size_t maxLength = 0;
+    for (const string &line : lines) {
+        if (line.length() > maxLength) maxLength = line.length();
+    }
+
+    // Print top border
+    cout << "+" << string(maxLength + 2, '-') << "+" << endl;
+
+    // Print each line inside the box
+    for (const string &line : lines) {
+        cout << "| " << line
+             << string(maxLength - line.length(), ' ') << " |" << endl;
+    }
+
+    // Print bottom border
+    cout << "+" << string(maxLength + 2, '-') << "+" << endl;
 
     return 0;
 }
